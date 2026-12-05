@@ -1,68 +1,87 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cartes Scolaires Bénin - En Un Clic - Henri</title>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carte Scolaire Bénin</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f0f4ff;margin:0;padding:15px}
-h1{text-align:center;color:#1a3a8f}
-.box{background:white;padding:15px;border-radius:12px;max-width:500px;margin:auto;box-shadow:0 2px 10px #ccc}
-input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-button{width:100%;padding:12px;background:#1a3a8f;color:white;border:none;border-radius:8px;font-size:16px;margin-top:10px}
-#carte{display:none;margin:20px auto;max-width:400px;background:white;border:2px solid #1a3a8f;border-radius:12px;overflow:hidden}
-.top{background:#1a3a8f;color:white;padding:10px;text-align:center}
-.top small{display:block}
-.body{display:flex;padding:12px;gap:12px;align-items:center}
-.body img{width:90px;height:110px;object-fit:cover;border:1px solid #ccc;border-radius:6px}
-.info p{margin:4px 0;font-size:14px}
-.foot{background:#ffcc00;text-align:center;padding:6px;font-weight:bold;font-size:12px}
-</style>
-</head>
-<body>
-<h1>🎓 Cartes Scolaires Bénin<br><small style="font-size:16px;color:#333">En Un Clic - Par Henri</small></h1>
-<div class="box">
-<label>Nom de l'élève</label>
-<input id="nom" placeholder="Ex: HOUNDJO">
-<label>Prénom</label>
-<input id="prenom" placeholder="Ex: Henri">
-<label>Classe</label>
-<select id="classe"><option>CI</option><option>CP</option><option>CE1</option><option>CE2</option><option>CM1</option><option>CM2</option><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>2nde</option><option>1ère</option><option>Tle</option></select>
-<label>École</label>
-<input id="ecole" placeholder="Ex: EPP KOUBOKOUBORÈ">
-<label>Photo de l'élève</label>
-<input type="file" id="photo" accept="image/*">
+body{font-family:Arial;background:#eef2f7;padding:10px}
+.form{background:#fff;padding:15px;border-radius:10px;max-width:520px;margin:auto}
+input,select{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+button{width:100%;padding:12px;background:#008751;color:#fff;border:none;border-radius:8px;font-weight:bold;margin-top:6px}
+.card{width:640px;max-width:100%;background:#fff;border:3px solid #008751;margin:15px auto;padding:12px;box-sizing:border-box}
+.top{display:flex;justify-content:space-between;text-align:center;font-size:10px;line-height:1.3;font-weight:bold}
+.bande{background:#008751;color:#fff;text-align:center;font-weight:bold;font-size:12px;padding:5px;margin:8px 0}
+h2{text-align:center;color:#008751;font-size:16px;margin:4px 0 2px}
+.annee{text-align:center;color:#008751;font-weight:bold;font-size:13px}
+.body{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.info{font-size:13px;line-height:1.9;text-align:left}
+.photo-box{text-align:center}
+.photo{width:150px;height:170px;object-fit:cover;border:1px solid #999}
+.tricolore{display:flex;height:12px;margin-top:10px}
+.v{flex:1;background:#008751}.j{flex:1;background:#FCD116}.r{flex:1;background:#E8112D}
+.dos{width:640px;max-width:100%;background:#fff;border:3px solid #008751;margin:10px auto;padding:12px;text-align:center;box-sizing:border-box}
+</style></head><body>
+<div class="form">
+<h3>Remplir la carte - Laisser vide si tu ne connais pas</h3>
+<input id="nom" placeholder="NOM de l'élève">
+<input id="prenom" placeholder="PRÉNOMS de l'élève">
+<input id="naissance" placeholder="NÉ(E) LE : ex 12/10/2015 À Cotonou">
+<select id="sexe"><option value="">SEXE : Choisir</option><option>Masculin</option><option>Féminin</option></select>
+<input id="classe" placeholder="CLASSE : ex CM2">
+<input id="table" placeholder="N° DE TABLE">
+<input id="ecole" placeholder="Nom de l'ÉCOLE">
+<input id="dev" placeholder="Devise de l'école ex: TRAVAIL-DISCIPLINE-SUCCÈS">
+<input id="tel" placeholder="Tél de l'école">
+<input id="circ" placeholder="CIRCONSCRIPTION SCOLAIRE DE ....">
+<input id="annee" placeholder="Année scolaire ex: 2025-2026">
+<input id="directeur" placeholder="Nom du Directeur">
+<input type="file" id="photoInput" accept="image/*">
 <button onclick="generer()">GÉNÉRER LA CARTE ✅</button>
+<button onclick="window.print()" style="background:#FCD116;color:#000">IMPRIMER / TÉLÉCHARGER 🖨️</button>
 </div>
 
-<div id="carte">
-<div class="top"><b id="c-ecole">EPP KOUBOKOUBORÈ</b><small>RÉPUBLIQUE DU BÉNIN - ANNÉE 2025-2026</small></div>
+<div class="card">
+<div class="top">
+<div>MINISTÈRE DES<br>ENSEIGNEMENTS<br>MATERNEL ET PRIMAIRE<br>RÉPUBLIQUE DU BÉNIN</div>
+<div>🇧🇯<br>FRATERNITÉ - JUSTICE -<br>TRAVAIL</div>
+<div><span id="cEcole">........................</span><br>DEV: <span id="cDev">........................</span><br>Tél: <span id="cTel">........................</span></div>
+</div>
+<div class="bande" id="cCirc">CIRCONSCRIPTION SCOLAIRE DE ........................</div>
+<h2>CARTE D'IDENTITÉ SCOLAIRE</h2>
+<div class="annee" id="cAnnee">........................</div>
 <div class="body">
-<img id="c-photo" src="">
 <div class="info">
-<p><b>Nom:</b> <span id="c-nom"></span></p>
-<p><b>Prénom:</b> <span id="c-prenom"></span></p>
-<p><b>Classe:</b> <span id="c-classe"></span></p>
-<p><b>Matricule:</b> <span id="c-mat"></span></p>
+<b>NOM :</b> <span id="cNom">........................</span><br>
+<b>PRÉNOMS :</b> <span id="cPrenom">........................</span><br>
+<b>NÉ(E) LE :</b> <span id="cNais">........................</span><br>
+<b>SEXE :</b> <span id="cSexe">........................</span><br>
+<b>CLASSE :</b> <span id="cClasse">........................</span><br>
+<b>N° DE TABLE :</b> <span id="cTable">........................</span>
+</div>
+<div class="photo-box">
+<img id="cPhoto" class="photo" src="https://via.placeholder.com/150x170?text=PHOTO"><br>
+<small>Signature de l'élève</small>
 </div>
 </div>
-<div class="foot">CARTE SCOLAIRE OFFICIELLE</div>
+<div class="tricolore"><div class="v"></div><div class="j"></div><div class="r"></div></div>
 </div>
-<div style="max-width:400px;margin:auto;display:none" id="btnPrint"><button onclick="window.print()" style="background:#009933">IMPRIMER / TÉLÉCHARGER 🖨️</button></div>
+
+<div class="dos">
+<b id="cEcole2">........................</b><br>
+<b style="color:#008751">CARTE D'IDENTITÉ SCOLAIRE <span id="cAnnee2">........................</span></b><br>
+<small>Le Directeur,</small><br><b id="cDir">........................</b><br><br>
+<div style="border:1px solid #ccc;width:180px;height:80px;margin:auto"></div><br>
+<small>Signature du Directeur</small>
+</div>
 
 <script>
+function vide(v){return v || "........................"}
 function generer(){
-document.getElementById('c-nom').innerText=document.getElementById('nom').value;
-document.getElementById('c-prenom').innerText=document.getElementById('prenom').value;
-document.getElementById('c-classe').innerText=document.getElementById('classe').value;
-document.getElementById('c-ecole').innerText=document.getElementById('ecole').value || "MON ÉCOLE";
-document.getElementById('c-mat').innerText="BJ-2026-"+Math.floor(1000+Math.random()*9000);
-let f=document.getElementById('photo').files[0];
-if(f){let r=new FileReader();r.onload=function(e){document.getElementById('c-photo').src=e.target.result};r.readAsDataURL(f);}
-document.getElementById('carte').style.display='block';
-document.getElementById('btnPrint').style.display='block';
-window.scrollTo(0,document.body.scrollHeight);
+cNom.innerText=vide(nom.value); cPrenom.innerText=vide(prenom.value);
+cNais.innerText=vide(naissance.value); cSexe.innerText=vide(sexe.value);
+cClasse.innerText=vide(classe.value); cTable.innerText=vide(table.value);
+cEcole.innerText=vide(ecole.value); cEcole2.innerText=vide(ecole.value); cDev.innerText=vide(dev.value);
+cTel.innerText=vide(tel.value); cCirc.innerText="CIRCONSCRIPTION SCOLAIRE DE " + vide(circ.value).replace("CIRCONSCRIPTION SCOLAIRE DE ","");
+cAnnee.innerText=vide(annee.value); cAnnee2.innerText=vide(annee.value); cDir.innerText=vide(directeur.value);
+alert("Carte générée ✅");
 }
-</script>
-</body>
-</html>
+photoInput.addEventListener('change',e=>{let r=new FileReader();r.onload=()=>cPhoto.src=r.result;r.readAsDataURL(e.target.files[0])});
+</script></body></html>
