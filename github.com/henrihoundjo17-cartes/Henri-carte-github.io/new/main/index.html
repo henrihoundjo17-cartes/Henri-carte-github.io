@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartes Scolaires Bénin - En Un Clic - Henri</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f0f4ff;margin:0;padding:15px}
+h1{text-align:center;color:#1a3a8f}
+.box{background:white;padding:15px;border-radius:12px;max-width:500px;margin:auto;box-shadow:0 2px 10px #ccc}
+input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:12px;background:#1a3a8f;color:white;border:none;border-radius:8px;font-size:16px;margin-top:10px}
+#carte{display:none;margin:20px auto;max-width:400px;background:white;border:2px solid #1a3a8f;border-radius:12px;overflow:hidden}
+.top{background:#1a3a8f;color:white;padding:10px;text-align:center}
+.top small{display:block}
+.body{display:flex;padding:12px;gap:12px;align-items:center}
+.body img{width:90px;height:110px;object-fit:cover;border:1px solid #ccc;border-radius:6px}
+.info p{margin:4px 0;font-size:14px}
+.foot{background:#ffcc00;text-align:center;padding:6px;font-weight:bold;font-size:12px}
+</style>
+</head>
+<body>
+<h1>🎓 Cartes Scolaires Bénin<br><small style="font-size:16px;color:#333">En Un Clic - Par Henri</small></h1>
+<div class="box">
+<label>Nom de l'élève</label>
+<input id="nom" placeholder="Ex: HOUNDJO">
+<label>Prénom</label>
+<input id="prenom" placeholder="Ex: Henri">
+<label>Classe</label>
+<select id="classe"><option>CI</option><option>CP</option><option>CE1</option><option>CE2</option><option>CM1</option><option>CM2</option><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>2nde</option><option>1ère</option><option>Tle</option></select>
+<label>École</label>
+<input id="ecole" placeholder="Ex: EPP KOUBOKOUBORÈ">
+<label>Photo de l'élève</label>
+<input type="file" id="photo" accept="image/*">
+<button onclick="generer()">GÉNÉRER LA CARTE ✅</button>
+</div>
+
+<div id="carte">
+<div class="top"><b id="c-ecole">EPP KOUBOKOUBORÈ</b><small>RÉPUBLIQUE DU BÉNIN - ANNÉE 2025-2026</small></div>
+<div class="body">
+<img id="c-photo" src="">
+<div class="info">
+<p><b>Nom:</b> <span id="c-nom"></span></p>
+<p><b>Prénom:</b> <span id="c-prenom"></span></p>
+<p><b>Classe:</b> <span id="c-classe"></span></p>
+<p><b>Matricule:</b> <span id="c-mat"></span></p>
+</div>
+</div>
+<div class="foot">CARTE SCOLAIRE OFFICIELLE</div>
+</div>
+<div style="max-width:400px;margin:auto;display:none" id="btnPrint"><button onclick="window.print()" style="background:#009933">IMPRIMER / TÉLÉCHARGER 🖨️</button></div>
+
+<script>
+function generer(){
+document.getElementById('c-nom').innerText=document.getElementById('nom').value;
+document.getElementById('c-prenom').innerText=document.getElementById('prenom').value;
+document.getElementById('c-classe').innerText=document.getElementById('classe').value;
+document.getElementById('c-ecole').innerText=document.getElementById('ecole').value || "MON ÉCOLE";
+document.getElementById('c-mat').innerText="BJ-2026-"+Math.floor(1000+Math.random()*9000);
+let f=document.getElementById('photo').files[0];
+if(f){let r=new FileReader();r.onload=function(e){document.getElementById('c-photo').src=e.target.result};r.readAsDataURL(f);}
+document.getElementById('carte').style.display='block';
+document.getElementById('btnPrint').style.display='block';
+window.scrollTo(0,document.body.scrollHeight);
+}
+</script>
+</body>
+</html>
