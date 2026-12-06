@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carte Scolaire en un clic</title>
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
 body{font-family:Arial;background:#f0f4f0;padding:10px;margin:0}
 .topbar{background:linear-gradient(90deg,#001f8f,#008751);color:#fff;text-align:center;padding:12px;border-radius:10px;font-weight:bold}
 .box{background:#fff;padding:14px;border-radius:12px;margin:12px 0}
@@ -14,33 +14,31 @@ label{font-weight:bold;font-size:13px;color:#004d2e}
 .couleurs{display:flex;gap:8px;flex-wrap:wrap}.cercle{width:42px;height:42px;border-radius:50%;border:3px solid transparent;cursor:pointer}.cercle.sel{border:3px solid #000}
 .eleve{border:2px solid #004d2e;border-radius:12px;padding:12px;margin:12px 0;background:#f7fff9}
 .row{display:flex;gap:8px}.row>div{flex:1}
-/* ===== VRAIE CARTE HORIZONTALE PETIT FORMAT ===== */
-.card{width:135mm;height:85mm;background:#fff;border:2px solid #004d2e;padding:3mm;position:relative;overflow:hidden;flex-shrink:0}
-.top{display:flex;justify-content:space-between;text-align:center;font-size:6.5pt;line-height:1.2;font-weight:bold}
-.bande{background:#004d2e;color:#fff;text-align:center;font-weight:bold;font-size:7pt;padding:2px;margin:3px 0}
-h2{text-align:center;font-size:9pt;margin:2px 0}.annee{text-align:center;font-weight:bold;font-size:7.5pt}
-.body{display:flex;justify-content:space-between;gap:4px}
-.info{font-size:7.5pt;line-height:1.55;text-align:left}
-.photo{width:32mm;height:38mm;object-fit:cover;border:1px solid #999}
-.tricolore-long{display:flex;height:4mm;position:absolute;bottom:0;left:0;right:0}
+/* ===== VRAIE CARTE 85,6 x 54 mm ===== */
+.card{width:85.6mm;height:54mm;background:#fff;border:1.5px solid #004d2e;padding:1.8mm;position:relative;overflow:hidden;flex-shrink:0}
+.top{display:flex;justify-content:space-between;text-align:center;font-size:4.5pt;line-height:1.2;font-weight:bold}
+.bande{background:#004d2e;color:#fff;text-align:center;font-weight:bold;font-size:5pt;padding:1.5px;margin:2px 0}
+h2{text-align:center;font-size:6.5pt;margin:1px 0}.annee{text-align:center;font-weight:bold;font-size:5.5pt}
+.body{display:flex;justify-content:space-between;gap:3px}
+.info{font-size:5.8pt;line-height:1.5;text-align:left}
+.photo{width:20mm;height:24mm;object-fit:cover;border:1px solid #999}
+.tricolore-long{display:flex;height:2.5mm;position:absolute;bottom:0;left:0;right:0}
 .v{flex:1;background:#008751}.j{flex:1;background:#FCD116}.r{flex:1;background:#E8112D}
-.cachet{width:28mm;max-height:16mm;object-fit:contain}
-.qr{width:24mm;height:24mm;border:1px solid #000}
-.verso-flex{display:flex;justify-content:space-between;gap:4px;margin-top:3px}
-.feuille{display:flex;flex-wrap:wrap;gap:4mm;justify-content:center}
-#resultats{display:flex;flex-direction:column;gap:6mm}
-@page{size:A4 landscape;margin:5mm}
+.cachet{width:18mm;max-height:10mm;object-fit:contain}
+.qr{width:16mm;height:16mm;border:1px solid #000}
+.verso-flex{display:flex;justify-content:center;gap:4px;margin-top:2px;text-align:center}
+.feuille{display:flex;flex-wrap:wrap;gap:3mm;justify-content:flex-start}
+.titre-feuille{text-align:center;font-weight:bold;margin:4mm 0 2mm;font-size:12pt}
+@page{size:A4 portrait;margin:5mm}
 @media print{
 body{background:#fff;padding:0}
-.topbar,.box,.warn,.btn{display:none!important}
+.topbar,.box,.warn,.btn,.titre-feuille{display:none!important}
 #resultats{display:block!important}
-.feuille{page-break-after:always;display:flex;flex-wrap:wrap;gap:3mm;justify-content:flex-start}
-.card{margin:0}
+.feuille{page-break-after:always}
 }
-@media screen and (max-width:700px){.card{width:100%;height:auto;min-height:85mm}}
 </style></head><body>
 <div class="topbar">👨‍🏫 Plateforme créée par <span style="color:#FCD116">Mr HOUNDJO Henri</span> — Enseignant<br>🎓 Création de carte scolaire en un clic.</div>
-<div class="warn"><b>📖 LISEZ MOI SVP</b><br>1. Remplissez bien les infos école + élèves.<br>2. Vérifiez avant de générer.<br>3. <b>Pour imprimer :</b> choisissez <b>Orientation = Paysage</b> et <b>Taille = A4</b>.<br>4. 1ère feuille = 6 cartes, autres = 8 cartes.</div>
+<div class="warn"><b>📖 LISEZ MOI SVP</b><br>1. Carte = <b>85,6 x 54 mm</b> vraie carte d'identité.<br>2. <b>Page 1 = RECTO, Page 2 = VERSO.</b> Pour imprimer recto-verso, imprimez page 1, retournez la feuille, imprimez page 2.<br>3. À l'impression, cochez <b>Graphiques d'arrière-plan</b> sinon le drapeau disparaît.<br>4. Orientation = <b>Portrait</b> (debout).</div>
 <div class="box"><h3>🏫 Infos de l'école</h3>
 <label>Nom de l'école</label><input id="ecole" placeholder="Ex: EPP KOUBOKOUBORÈ">
 <label>Circonscription</label><input id="circ" placeholder="Ex: CIRCONSCRIPTION SCOLAIRE DE Copargo">
@@ -70,14 +68,17 @@ function vide(v){return v?v:"........................"}
 function fmtDate(d){if(!d) return "........................";let p=d.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
 function genererTout(){
 let ecole=document.getElementById("ecole").value,circ=document.getElementById("circ").value,tel=document.getElementById("tel").value,annee=document.getElementById("annee").value,dir=document.getElementById("directeur").value,dev=document.getElementById("dev").value,sign=document.getElementById("signEleve").checked;
-let eleves=[...document.querySelectorAll(".eleve")];let cartes=[];
+let eleves=[...document.querySelectorAll(".eleve")];let rectos=[],versos=[];
 eleves.forEach(el=>{
 let nom=el.querySelector(".nom").value,pre=el.querySelector(".prenom").value,nais=fmtDate(el.querySelector(".nais").value),lieu=el.querySelector(".lieu").value,sexe=el.querySelector(".sexe").value,cla=el.querySelector(".classe").value,tab=el.querySelector(".numtable").value,photo=el.dataset.photo||"https://via.placeholder.com/150x175?text=PHOTO";
 let qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data="+encodeURIComponent(nom+" "+pre+" - "+cla+" - "+tab+" - "+ecole);
-let recto=`<div class="card" style="border-color:${couleur};background:${fond}"><div class="top"><div>MINISTÈRE DES<br>ENSEIGNEMENTS<br>MATERNEL ET PRIMAIRE<br>RÉPUBLIQUE DU BÉNIN</div><div>🇧🇯<br>FRATERNITÉ - JUSTICE -<br>TRAVAIL</div><div>${vide(ecole)}<br>DEV: ${vide(dev)}<br>Tél: ${vide(tel)}</div></div><div class="bande" style="background:${couleur}">${vide(circ)}</div><h2 style="color:${couleur}">CARTE D'IDENTITÉ SCOLAIRE</h2><div class="annee" style="color:${couleur}">${vide(annee)}</div><div class="body"><div class="info"><b>NOM :</b> ${vide(nom)}<br><b>PRÉNOMS :</b> ${vide(pre)}<br><b>NÉ(E) LE :</b> ${nais} À ${vide(lieu)}<br><b>SEXE :</b> ${sexe}<br><b>CLASSE :</b> ${cla}<br><b>N° DE TABLE :</b> ${vide(tab)}</div><div style="text-align:center"><img class="photo" src="${photo}"><br>${sign?"<small><b>Signature de l'élève</b></small>":""}</div></div><div class="tricolore-long"><div class="v"></div><div class="j"></div><div class="r"></div></div></div>`;
-let verso=`<div class="card" style="border-color:${couleur};background:${fond};text-align:center;padding-bottom:6mm"><b style="font-size:8pt">${vide(ecole)}</b><br><b style="color:${couleur};font-size:8pt">CARTE D'IDENTITÉ SCOLAIRE ${vide(annee)}</b><br><small style="font-size:7pt">Élève : ${vide(nom)} ${vide(pre)} - Classe : ${cla} - N° Table : ${vide(tab)}</small><div class="verso-flex"><div style="text-align:center"><img class="qr" src="${qrUrl}"><br><small style="font-size:6pt">Scanner pour vérifier</small></div><div style="text-align:center;flex:1"><small style="font-size:7pt">Le Directeur,</small><br><b style="font-size:8pt">${vide(dir)}</b><br>${cachetUrl?`<img class="cachet" src="${cachetUrl}">`:`<div style="border:1px solid #ccc;width:35mm;height:14mm;margin:2mm auto"></div>`}<br><small style="font-size:7pt"><b>Signature du Directeur</b></small></div><div style="width:24mm"></div></div><div style="margin-top:2mm;font-size:6.5pt">Cette carte est strictement personnelle. En cas de perte, la retourner à l'école.</div><div class="tricolore-long"><div class="v"></div><div class="j"></div><div class="r"></div></div></div>`;
-cartes.push(recto,verso);});
-let html="";html+=`<div class="feuille">${cartes.slice(0,6).join("")}</div>`;for(let i=6;i<cartes.length;i+=8){html+=`<div class="feuille">${cartes.slice(i,i+8).join("")}</div>`;}
-document.getElementById("resultats").innerHTML=html;alert("✅ "+eleves.length+" élèves générés !");}
+let recto=`<div class="card" style="border-color:${couleur};background:${fond}"><div class="top"><div>MINISTÈRE DES<br>ENSEIGNEMENTS<br>MATERNEL ET PRIMAIRE<br>RÉPUBLIQUE DU BÉNIN</div><div>🇧🇯<br>FRATERNITÉ - JUSTICE -<br>TRAVAIL</div><div>${vide(ecole)}<br>DEV: ${vide(dev)}<br>Tél: ${vide(tel)}</div></div><div class="bande" style="background:${couleur}">${vide(circ)}</div><h2 style="color:${couleur}">CARTE D'IDENTITÉ SCOLAIRE</h2><div class="annee" style="color:${couleur}">${vide(annee)}</div><div class="body"><div class="info"><b>NOM :</b> ${vide(nom)}<br><b>PRÉNOMS :</b> ${vide(pre)}<br><b>NÉ(E) LE :</b> ${nais} À ${vide(lieu)}<br><b>SEXE :</b> ${sexe}<br><b>CLASSE :</b> ${cla}<br><b>N° DE TABLE :</b> ${vide(tab)}</div><div style="text-align:center"><img class="photo" src="${photo}"><br>${sign?"<small style='font-size:5pt'><b>Signature de l'élève</b></small>":""}</div></div><div class="tricolore-long"><div class="v"></div><div class="j"></div><div class="r"></div></div></div>`;
+let verso=`<div class="card" style="border-color:${couleur};background:${fond};text-align:center;padding-bottom:4mm"><b style="font-size:6pt">${vide(ecole)}</b><br><b style="color:${couleur};font-size:6pt">CARTE D'IDENTITÉ SCOLAIRE ${vide(annee)}</b><br><small style="font-size:5.5pt">Élève : ${vide(nom)} ${vide(pre)} - Classe : ${cla} - N° Table : ${vide(tab)}</small><div class="verso-flex"><div style="text-align:center"><img class="qr" src="${qrUrl}"><br><small style="font-size:4.5pt">Scanner pour vérifier</small></div><div style="text-align:center;flex:1"><small style="font-size:5.5pt">Le Directeur,</small><br><b style="font-size:6pt">${vide(dir)}</b><br>${cachetUrl?`<img class="cachet" src="${cachetUrl}">`:`<div style="border:1px solid #ccc;width:22mm;height:9mm;margin:1mm auto"></div>`}<br><small style="font-size:5pt"><b>Signature du Directeur</b></small></div><div style="width:16mm"></div></div><div style="margin-top:1mm;font-size:5pt">Carte strictement personnelle. En cas de perte, la retourner à l'école.</div><div class="tricolore-long"><div class="v"></div><div class="j"></div><div class="r"></div></div></div>`;
+rectos.push(recto);versos.push(verso);});
+let html="";
+// PAGE 1 = RECTO - 10 par page (2 colonnes x 5 lignes)
+for(let i=0;i<rectos.length;i+=10){html+=`<div class="titre-feuille">PAGE RECTO ${Math.floor(i/10)+1}</div><div class="feuille">${rectos.slice(i,i+10).join("")}</div>`;}
+// PAGE SUIVANTE = VERSO - 10 par page, même ordre pour que recto/verso tombent juste
+for(let i=0;i<versos.length;i+=10){html+=`<div class="titre-feuille">PAGE VERSO ${Math.floor(i/10)+1}</div><div class="feuille">${versos.slice(i,i+10).join("")}</div>`;}
+document.getElementById("resultats").innerHTML=html;alert("✅ "+eleves.length+" élèves : Page 1 = RECTO, Page 2 = VERSO");}
 </script></body></html>
-.card{width:135mm;height:85mm;
